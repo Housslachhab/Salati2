@@ -14,7 +14,9 @@ jobs:
         with:
           flutter-version: '3.24.5'
       - name: Move dart files
-        run: mkdir -p lib && cp main.dart adhkar.dart lib/
+        run: |
+          mkdir -p lib && cp main.dart adhkar.dart lib/
+          printf '\ndependency_overrides:\n  geolocator_android: 4.6.1\n' >> pubspec.yaml
       - name: Create android folder
         run: flutter create --platforms android --project-name salati .
       - name: Configure android
